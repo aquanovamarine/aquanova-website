@@ -1,0 +1,155 @@
+/* AquaPro page animations. A CSS module, so these names cannot clash with the rest of the site.
+   --d is an animation's start time; startAt() in styles.ts sets it. Keep it in animation-delay:
+   a var() inside the `animation` shorthand stops the build from linking the keyframes. */
+
+/* ---------- Motion control (set by MotionProvider) ---------- */
+.paused *,
+.paused *::before {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+/* Demos that play once jump to their finished state instead of freezing half-way. */
+.paused .playOnce * {
+  animation: none !important;
+}
+
+/* ---------- Dashboard ---------- */
+.bump {
+  display: inline-block;
+  animation: bump 0.6s;
+}
+@keyframes bump {
+  50% { transform: scale(1.25); }
+}
+
+/* ---------- Workflow: one 16 s loop drives the scene, the step numbers and the phone ---------- */
+.stepNumber {
+  animation: highlight 16s linear infinite both;
+  animation-delay: var(--d);
+}
+.before { animation: before 16s linear infinite both; }
+.after { animation: after 16s linear infinite both; }
+.packet {
+  animation: send 16s ease-in-out infinite both;
+  animation-delay: var(--d);
+}
+.linked { animation: link 16s linear infinite both; }
+.level {
+  animation: level 16s infinite both;
+  animation-delay: var(--d);
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.ray { animation: ray 1.2s linear infinite; }
+.piston {
+  animation: piston 0.9s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.propeller,
+.radar,
+.gear {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.propeller { animation: squash-y 0.5s linear infinite; }
+.radar { animation: squash-x 3s linear infinite; }
+.gear { animation: turn 6s linear infinite; }
+.swell { animation: swell 7s ease-in-out infinite; }
+.wave { animation: drift 8s linear infinite; }
+
+@keyframes highlight {
+  0%, 18% { box-shadow: 0 0 0 7px #41c4e655; }
+  22%, 100% { box-shadow: 0 0 0 0 #41c4e600; }
+}
+@keyframes before {
+  0%, 40% { opacity: 1; }
+  42%, 97% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes after {
+  0%, 40% { opacity: 0; }
+  42%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* Ship (946,66) to satellite (1160,56) to office (1378,140), in the scene's own coordinates. */
+@keyframes send {
+  0%, 18% { transform: translate(946px, 66px) scale(0.4); opacity: 0; }
+  20% { transform: translate(946px, 66px); opacity: 1; }
+  30% { transform: translate(1160px, 56px); opacity: 1; }
+  40% { transform: translate(1378px, 140px); opacity: 1; }
+  42%, 100% { transform: translate(1378px, 140px) scale(0.4); opacity: 0; }
+}
+@keyframes link {
+  0%, 14% { opacity: 0; }
+  18%, 94% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes level {
+  0%, 40% { transform: scaleY(0.2); }
+  48%, 96% { transform: none; }
+  100% { transform: scaleY(0.2); }
+}
+@keyframes ray { to { stroke-dashoffset: -32; } }
+@keyframes piston { 50% { transform: translateY(12px); } }
+@keyframes squash-y { 50% { transform: scaleY(0.15); } }
+@keyframes squash-x { 50% { transform: scaleX(0.15); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes swell { 50% { transform: translateY(4px); } }
+@keyframes drift { to { transform: translateX(160px); } }
+
+/* ---------- CII exclusion ---------- */
+.gauge {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s 0.3s;
+}
+.gaugeOn { transform: none; }
+
+/* ---------- Demo tabs: play once each time a tab opens ---------- */
+.type {
+  animation: type 0.6s steps(14) both;
+  animation-delay: var(--d);
+}
+.pop {
+  animation: pop 0.4s both;
+  animation-delay: var(--d);
+}
+.grow {
+  transform-origin: left;
+  animation: grow 0.7s both;
+  animation-delay: var(--d);
+}
+.draw {
+  stroke-dasharray: 22;
+  animation: draw 0.35s both;
+  animation-delay: var(--d);
+}
+.lowest {
+  animation: lowest 0.5s both;
+  animation-delay: var(--d);
+}
+
+@keyframes type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes pop { from { transform: scale(0); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes draw {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lowest { from { background: #fff; color: #0c303e; } }
+
+/* ---------- Reduced motion: no animation, everything in its finished state ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .root .before { opacity: 0; }
+  .root .packet { transform: translate(var(--rx), var(--ry)); }
+  .motionButton { display: none; }
+}

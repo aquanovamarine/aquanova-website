@@ -3,6 +3,13 @@ import Image from "next/image";
 import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import { CONTACT_DETAILS } from "@/utils/constants";
+
+const benefits = [
+  "Support regulatory compliance",
+  "Improve operational visibility",
+  "Standardise fleet processes",
+];
+
 export default function Footer() {
   return (
     <div className="bg-white font-montserrat mx-4 lg:mx-12">
@@ -10,40 +17,17 @@ export default function Footer() {
       <div className="bg-[#0C495D] text-white text-center rounded-t-md lg:rounded-t-[3rem] xl:rounded-t-[3rem]">
         {/* Top Section */}
         <div className="py-16 px-4 md:rounded-t-4xl lg:rounded-t-[3rem] xl:rounded-t-[3rem]">
-          <h1 className="text-2xl md:text-3xl font-medium mb-4">
-            Eliminate Downtimes. Maximize Asset Revenue. <br />
-            Drive Sustainability.
-          </h1>
+          <h2 className="text-2xl md:text-3xl font-medium mb-4">
+            Reduce downtime. Protect asset value. <br />
+            Support decarbonisation.
+          </h2>
           <div className="flex flex-col md:flex-row justify-center items-start space-y-4 md:space-y-0 md:space-x-4 mb-8">
-            <div className="flex items-start space-x-2">
-              <BadgeCheck className="text-blue-400 w-5 h-5 flex-shrink-0 mt-1" />
-              <div>
-                <span>
-                  Comply with <span className="font-bold">industry rules</span>{" "}
-                  and regulations.
-                </span>
+            {benefits.map((benefit) => (
+              <div key={benefit} className="flex items-start space-x-2">
+                <BadgeCheck className="text-blue-400 w-5 h-5 flex-shrink-0 mt-1" />
+                <span>{benefit}</span>
               </div>
-            </div>
-
-            <div className="flex items-start space-x-2">
-              <BadgeCheck className="text-blue-400 w-5 h-5 flex-shrink-0 mt-1" />
-              <div>
-                <span>
-                  Improve visibility and{" "}
-                  <span className="font-bold">automate</span> operations.
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-start space-x-2">
-              <BadgeCheck className="text-blue-400 w-5 h-5 flex-shrink-0 mt-1" />
-              <div>
-                <span>
-                  Move towards <span className="font-bold">net zero</span>{" "}
-                  carbon shipping.
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Buttons Section */}
@@ -76,12 +60,12 @@ export default function Footer() {
                 height={75} // Adjust height proportionally
                 className="mb-2"
               />
-              <p>© 2025 by Aquanova</p>
+              <p>© 2026 Aquanova</p>
 
-              <p>All Rights Reserved</p>
+              <p>All rights reserved.</p>
             </div>
             <div className="flex flex-col items-center md:items-end text-center md:text-right">
-              <p>Contact Us</p>
+              <p>Contact us</p>
               <p>{CONTACT_DETAILS.whatsappNumber}</p>
               <p>{CONTACT_DETAILS.email}</p>
               <div className="flex space-x-4 mt-2">

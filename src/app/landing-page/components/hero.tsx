@@ -1,6 +1,6 @@
 "use client";
 // import { useRouter } from "next/navigation";
-import Navbar from "./navbarSection";
+import SiteHeader from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -10,6 +10,7 @@ function hero() {
   // const router = useRouter();
   return (
     <>
+      <SiteHeader />
       <div className="min-h-screen bg-[#ffffff] px-1 lg:px-12 xl:px-12 2xl:px-14 gap-10">
         <section className="relative min-h-[80vh] sm:mx-0 md:px-2 lg:px-2 xl:px-2 2xl:px-8 overflow-hidden">
           {/* Background Image Container */}
@@ -25,14 +26,11 @@ function hero() {
             <div className="absolute inset-0" />
           </div>
 
-          {/* Include Navbar here */}
-          <Navbar />
-
           {/* Content */}
-          <div className="relative z-10 mx-4 pt-32 px-4 sm:mx-4 md:mx-6 lg:mx-4 xl:mx-4 lg:px-4 xl:px-4 2xl:px-4">
+          <div className="relative z-10 mx-4 pt-16 px-4 sm:mx-4 md:mx-6 lg:mx-4 xl:mx-4 lg:px-4 xl:px-4 2xl:px-4">
             <div className="grid grid-cols-1 items-center gap-0 sm:mt-7 md:mt-10 lg:grid-cols-5">
               <div className="space-y-6 lg:col-span-3">
-                <h1 className="font-montserrat text-5xl font-bold leading-tight text-white md:text-5xl lg:text-5xl xl:text-5xl">
+                <h1 className="font-montserrat text-4xl font-bold leading-tight text-white sm:text-5xl">
                   Unlock The Power of Data-driven Ship Management with
                 </h1>
 

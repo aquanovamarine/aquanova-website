@@ -2,32 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-
-const products = [
-  {
-    title: "AQUAPRO",
-    desc: "Aquapro",
-    description:
-      "A Compressive platform to manage all the technical processes onboard",
-    link: "#",
-    logoUrl: "/prod-logo.svg",
-  },
-  {
-    title: "AQUASHIFT",
-    desc: "Aquashift",
-    description:
-      "A Platform to manage work and rest hours of the onboard staff in compliance with MLC & STCW regulations",
-    link: "#",
-    logoUrl: "/prod-logo.svg",
-  },
-  {
-    title: "AQUACREW",
-    desc: "Aquacrew",
-    description: "A platform for end-to-end crew management",
-    link: "#",
-    logoUrl: "/prod-logo.svg",
-  },
-];
+import { products } from "@/components/site/products";
 
 export default function ProductShowcase() {
   return (
@@ -39,7 +14,7 @@ export default function ProductShowcase() {
       }}
     >
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-center text-3xl md:text-4xl font-bold text-[#0B4D6B] mb-12">
+        <h1 className="text-center text-3xl md:text-4xl font-bold font-montserrat text-[#0B4D6B] mb-12">
           Explore our Product Line ⇣
         </h1>
 
@@ -61,7 +36,7 @@ export default function ProductShowcase() {
                 <div className="absolute inset-0 flex justify-center items-center">
                   <div className="mt-14 w-32 h-32 rounded-full bg-white shadow-lg flex items-center justify-center">
                     <Image
-                      src={product.logoUrl || "/prod-logo.svg"}
+                      src="/prod-logo.svg"
                       alt={`${product.title} logo`}
                       width={100}
                       height={100}
@@ -72,7 +47,7 @@ export default function ProductShowcase() {
               </div>
 
               <CardContent className="flex flex-col flex-grow p-10 text-center">
-                <h2 className="text-2xl font-bold font-noto text-[#13627c] mb-4">
+                <h2 className="text-2xl font-bold font-montserrat text-[#13627c] mb-4">
                   {product.title}
                 </h2>
 
@@ -83,7 +58,8 @@ export default function ProductShowcase() {
 
               <div className="text-center mb-4">
                 <Link
-                  href={product.link}
+                  href={product.href ?? "#"}
+                  aria-label={`Explore ${product.title}`}
                   className="inline-flex mb-6 items-center justify-center w-24 h-14 rounded-lg  border-2 border-[#13627c] text-cyan-600 hover:bg-cyan-600 hover:text-white transition-colors group"
                 >
                   <ArrowRight className="w-7 h-7" />
