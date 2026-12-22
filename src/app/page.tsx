@@ -15,7 +15,8 @@ import AboutPage from "./landing-page/components/newaboutus";
 
 export default function Home() {
   useLayoutEffect(() => {
-    window.scrollTo(0, 0); // Reset scroll position to top on refresh
+    // Reset scroll position to top on refresh, unless the link points to a section (e.g. /#product)
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, []);
   return (
     <>

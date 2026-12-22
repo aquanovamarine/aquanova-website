@@ -69,7 +69,7 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
       fontFamily: {
-        montserrat: ["Montserrat", "sans-serif"],
+        montserrat: ["var(--font-montserrat)", "sans-serif"],
         noto: ["'Noto Sans'", "sans-serif"],
       },
   	}

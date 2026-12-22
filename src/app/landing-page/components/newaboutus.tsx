@@ -8,7 +8,7 @@ export default function AboutPage() {
       <div className="bg-white rounded-[40px] overflow-hidden mx-4 sm:mx-12 my-6 sm:my-8 lg:mx-48">
         <div className="grid md:grid-cols-1 items-center h-[60vh] border-b-2">
           <div className="bg-cyan-800 p-4 sm:p-6 md:p-12 flex flex-col justify-center items-center text-center h-full">
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+            <h1 className="text-4xl sm:text-5xl font-bold font-montserrat text-white mb-6">
               About Us
             </h1>
             <p className="text-cyan-50 text-lg sm:text-xl leading-relaxed max-w-3xl">
