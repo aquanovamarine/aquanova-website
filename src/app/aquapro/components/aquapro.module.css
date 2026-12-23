@@ -14,6 +14,28 @@
   animation: none !important;
 }
 
+/* ---------- Hero ---------- */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  animation-delay: var(--d);
+}
+.word {
+  display: inline-block;
+  animation: focus 0.8s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  animation-delay: var(--d);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes focus { from { opacity: 0; filter: blur(8px); } }
+
+/* TiltOnScroll sets --tilt from 1 (leaning back) to 0 (flat). Phones, tablets and reduced motion stay flat. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .tilt { perspective: 1600px; }
+  .tilt > * {
+    transform: rotateX(calc(var(--tilt, 1) * 16deg)) scale(calc(1 - var(--tilt, 1) * 0.04));
+    transform-origin: 50% 0;
+  }
+}
+
 /* ---------- Dashboard ---------- */
 .bump {
   display: inline-block;

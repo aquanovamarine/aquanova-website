@@ -8,7 +8,7 @@ import BackToAquapro from "../components/BackToAquapro";
 import FeatureNav from "../components/FeatureNav";
 import { featureAnchor } from "../components/styles";
 import { cta, featureGroups } from "../content";
-import { absoluteUrl, demoMailto } from "../links";
+import { absoluteUrl, demoGmailUrl } from "../links";
 
 const pageUrl = absoluteUrl(ROUTES.aquaproFeatures);
 
@@ -35,8 +35,9 @@ export default function AquaproFeaturesPage() {
       <SiteHeader />
 
       <main className={`${body.className} ${pageScale} bg-white text-base leading-[1.55] text-[#0B2F40]`}>
-        <section className="bg-[#0B253A] text-white">
-          <div className={`${container} flex flex-col gap-4 pb-14 pt-[52px]`}>
+        {/* Sits above the menu bar, whose white backing would otherwise show over it */}
+        <section className="relative z-[31] bg-[#0B253A] text-white">
+          <div className={`${container} flex flex-col gap-4 pb-14 pt-[112px] lg:pt-[136px]`}>
             <h1 className={`${display.className} text-[clamp(32px,4vw,48px)] font-bold leading-[1.1]`}>
               AquaPro full feature list
             </h1>
@@ -95,7 +96,9 @@ export default function AquaproFeaturesPage() {
                 <p className="text-[#C5D6DF]">{cta.text}</p>
               </div>
               <a
-                href={demoMailto}
+                href={demoGmailUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`inline-flex min-h-12 items-center rounded-lg bg-[#31C4F5] px-7 font-semibold text-[#072433] hover:bg-[#7ED8F8] ${focusRing}`}
               >
                 Book a demo

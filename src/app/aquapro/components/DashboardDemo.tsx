@@ -6,6 +6,7 @@ import AppFrame from "./AppFrame";
 import motion from "./aquapro.module.css";
 import { useMotion } from "./MotionProvider";
 import { demoCard, demoTitle, sampleNote, tones } from "./styles";
+import TiltOnScroll from "./TiltOnScroll";
 
 const stepMs = 3200;
 const { quickActions, pendingWorkOrders, pendingRequisitions, approvedWorkOrders } = dashboard;
@@ -113,44 +114,46 @@ export default function DashboardDemo() {
 
   return (
     <figure className="m-0">
-      <AppFrame vessel="All vessels">
-        <div className="grid gap-4 p-4 lg:grid-cols-[220px_minmax(0,1fr)]">
-          <div className="flex flex-col gap-3">
-            <Card title="Quick Actions" callout={1} active={active === 0}>
-              <ul className="flex flex-col gap-[7px] text-[13px] font-medium">
-                {quickActions.map((action) => (
-                  <li key={action} className="rounded-[7px] border border-[#D3E1E8] bg-[#F7FAFC] px-2.5 py-2">
-                    {action}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-            <Card title="Alerts" callout={3} active={active === 2}>
-              <ul className="flex flex-col gap-[7px] text-[13px] font-medium">
-                {alerts.map((a) => (
-                  <li key={a.label} className={`flex justify-between gap-2 rounded-md border-l-4 px-2.5 py-2 ${tones[a.tone]}`}>
-                    {a.label}
-                    <span className="font-bold">
-                      <Count value={a.value} changed={a.changed} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+      <TiltOnScroll>
+        <AppFrame title="Fleet dashboard" vessel="All vessels">
+          <div className="grid gap-4 p-4 lg:grid-cols-[220px_minmax(0,1fr)]">
+            <div className="order-2 flex flex-col gap-3 lg:order-none">
+              <Card title="Quick Actions" callout={1} active={active === 0}>
+                <ul className="flex flex-col gap-[7px] text-[13px] font-medium">
+                  {quickActions.map((action) => (
+                    <li key={action} className="rounded-[7px] border border-[#D3E1E8] bg-[#F7FAFC] px-2.5 py-2">
+                      {action}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+              <Card title="Alerts" callout={3} active={active === 2}>
+                <ul className="flex flex-col gap-[7px] text-[13px] font-medium">
+                  {alerts.map((a) => (
+                    <li key={a.label} className={`flex justify-between gap-2 rounded-md border-l-4 px-2.5 py-2 ${tones[a.tone]}`}>
+                      {a.label}
+                      <span className="font-bold">
+                        <Count value={a.value} changed={a.changed} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </div>
+            <div className="flex min-w-0 flex-col gap-3">
+              <Card title="Work Orders" callout={2} active={active === 1}>
+                <Stats items={workOrders} columns="xl:grid-cols-6" />
+              </Card>
+              <Card title="Dry-Dock Management">
+                <Stats items={dryDock} columns="xl:grid-cols-6" />
+              </Card>
+              <Card title="Procurement: Requisitions">
+                <Stats items={requisitions} columns="xl:grid-cols-5" />
+              </Card>
+            </div>
           </div>
-          <div className="flex min-w-0 flex-col gap-3">
-            <Card title="Work Orders" callout={2} active={active === 1}>
-              <Stats items={workOrders} columns="xl:grid-cols-6" />
-            </Card>
-            <Card title="Dry-Dock Management">
-              <Stats items={dryDock} columns="xl:grid-cols-6" />
-            </Card>
-            <Card title="Procurement: Requisitions">
-              <Stats items={requisitions} columns="xl:grid-cols-5" />
-            </Card>
-          </div>
-        </div>
-      </AppFrame>
+        </AppFrame>
+      </TiltOnScroll>
       <figcaption>
         <ol className="m-0 mt-7 grid list-none gap-7 p-0 md:grid-cols-3">
           {dashboardCallouts.map((c, i) => (

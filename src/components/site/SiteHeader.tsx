@@ -9,7 +9,7 @@ import { body } from "./fonts";
 import { container, focusRing, pageScale } from "./layout";
 import { ProductDropdown, ProductList } from "./ProductMenu";
 
-// The navbar for every page: a solid navy bar with an orange "Talk to Sales" button.
+// The navbar for every page: a pale blue rounded bar that floats over the top of the page and stays there on scroll.
 
 // Every page has its own contact section; the other sections live on the home page.
 const contact = "#contactus";
@@ -20,7 +20,7 @@ const links = [
   { label: "About us", href: ROUTES.homeAbout },
 ];
 
-const navItem = `rounded-md px-3 py-2 text-base font-semibold text-white transition-colors hover:bg-white/10 ${focusRing}`;
+const navItem = `rounded-md px-3 py-2 text-base font-semibold transition-colors hover:bg-white ${focusRing}`;
 
 export default function SiteHeader() {
   const [productsOpen, setProductsOpen] = useState(false);
@@ -38,10 +38,14 @@ export default function SiteHeader() {
   };
 
   return (
-    <header onKeyDown={closeOnEscape} className={`${body.className} ${pageScale} relative z-40 bg-[#0B253A] text-white`}>
-      <div className={`${container} flex h-[76px] items-center gap-4 lg:h-[90px] lg:gap-8`}>
+    <header
+      onKeyDown={closeOnEscape}
+      // Clicks beside the bar go through to the page.
+      className={`${body.className} ${pageScale} ${container} pointer-events-none fixed inset-x-0 top-3 z-40 text-[#0B2F40] lg:top-5`}
+    >
+      <div className="pointer-events-auto flex h-14 items-center gap-2 rounded-full bg-[#E6F3F7] pl-5 pr-1.5 shadow-[0_14px_36px_-16px_rgba(4,20,33,0.5)] lg:h-16 lg:gap-8 lg:pl-7 lg:pr-2.5">
         <Link href={ROUTES.home} aria-label="Aquanova home" className={`flex-none rounded ${focusRing}`}>
-          <Image src="/logo.svg" alt="" width={160} height={25} priority className="h-auto w-[128px] lg:w-[150px]" />
+          <Image src="/aquapro/aquanova-logo-dark.webp" alt="" width={360} height={61} priority className="h-auto w-[118px] lg:w-[128px]" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -64,7 +68,7 @@ export default function SiteHeader() {
             </button>
             {productsOpen && (
               // The top padding bridges the gap, so the list stays open on the way to it.
-              <div id="product-menu" className="absolute left-1/2 top-full -translate-x-1/2 pt-2">
+              <div id="product-menu" className="absolute left-1/2 top-full -translate-x-1/2 pt-6">
                 <ProductDropdown onNavigate={closeAll} />
               </div>
             )}
@@ -79,7 +83,7 @@ export default function SiteHeader() {
         <a
           href={contact}
           onClick={closeAll}
-          className={`ml-auto inline-flex min-h-11 flex-none items-center rounded-lg bg-[#C84319] px-4 text-[15px] font-semibold text-white transition-colors hover:bg-[#A93714] lg:px-5 lg:text-base ${focusRing}`}
+          className={`ml-auto inline-flex min-h-11 flex-none items-center rounded-full bg-[#C84319] px-4 text-[15px] font-semibold text-white transition-colors hover:bg-[#A93714] lg:px-6 lg:text-base ${focusRing}`}
         >
           Talk to Sales
         </a>
@@ -90,7 +94,7 @@ export default function SiteHeader() {
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className={`-mr-2 flex size-11 flex-none items-center justify-center rounded-md lg:hidden ${focusRing}`}
+          className={`flex size-11 flex-none items-center justify-center rounded-md lg:hidden ${focusRing}`}
         >
           {menuOpen ? <X aria-hidden="true" className="size-6" /> : <Menu aria-hidden="true" className="size-6" />}
         </button>
@@ -100,8 +104,8 @@ export default function SiteHeader() {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          // Scrolls by itself when the screen is shorter than the menu (76px is the bar above it).
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/10 bg-white px-3 pb-5 pt-4 text-[#0B2F40] shadow-[0_18px_30px_rgba(7,36,51,0.18)] lg:hidden"
+          // Scrolls by itself when the screen is shorter than the menu (its max height leaves out the bar above it).
+          className="pointer-events-auto absolute inset-x-6 top-full mt-2 max-h-[calc(100dvh-96px)] overflow-y-auto rounded-2xl bg-white px-3 pb-5 pt-4 text-[#0B2F40] shadow-[0_18px_30px_rgba(7,36,51,0.18)] lg:hidden"
         >
           <p className="px-3 pb-1 text-xs font-semibold tracking-[0.1em] text-[#4A6372]">PRODUCTS</p>
           <ProductList onNavigate={closeAll} />

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // A section becomes the current one when its top passes this far below the top of the window.
 // It must be larger than the sections' scroll margin, so a clicked section counts as reached.
-const READING_LINE = 200;
+const READING_LINE = 240;
 
 /** Index of the page section being read, updated as the window scrolls. */
 export function useActiveSection(sections: readonly { id: string }[]) {
