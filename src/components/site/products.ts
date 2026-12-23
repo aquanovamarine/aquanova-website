@@ -22,5 +22,6 @@ export const products: Product[] = [
   {
     title: "AQUACREW",
     description: "A platform for end-to-end crew management",
+    href: ROUTES.aquacrew,
   },
 ];
