@@ -51,7 +51,7 @@ export default function FeatureNav({ sections }: { sections: Section[] }) {
   return (
     <>
       {/* Wide screens: side menu */}
-      <nav aria-label="Features" className="sticky top-7 hidden w-[304px] flex-none lg:block">
+      <nav aria-label="Features" className="sticky top-[108px] hidden w-[304px] flex-none lg:block">
         <p className="mb-3.5 text-xs font-semibold tracking-[0.1em] text-[#4A6372]">ON THIS PAGE</p>
         <div className="relative">
           <span
@@ -96,10 +96,10 @@ export default function FeatureNav({ sections }: { sections: Section[] }) {
         <BackToAquapro className="mt-6" />
       </nav>
 
-      {/* Phones and tablets: top bar that opens the same menu */}
+      {/* Phones and tablets: a bar below the navbar that opens the same menu. The white block above it hides the page behind the navbar. */}
       <div
         onKeyDown={closeOnEscape}
-        className="sticky top-0 z-30 border-b border-[#DCE5EA] bg-white shadow-[0_6px_18px_rgba(7,36,51,0.08)] lg:hidden"
+        className="sticky top-[76px] z-30 border-b border-[#DCE5EA] bg-white before:absolute before:inset-x-0 before:bottom-full before:h-[76px] before:bg-white shadow-[0_6px_18px_rgba(7,36,51,0.08)] lg:hidden"
       >
         <button
           type="button"
@@ -130,7 +130,7 @@ export default function FeatureNav({ sections }: { sections: Section[] }) {
           <nav
             id="feature-menu"
             aria-label="Features"
-            className="absolute inset-x-0 top-full max-h-[calc(100dvh-104px)] overflow-y-auto border-y border-[#DCE5EA] bg-white px-6 pb-5 pt-2 shadow-[0_18px_30px_rgba(7,36,51,0.12)]"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-180px)] overflow-y-auto border-y border-[#DCE5EA] bg-white px-6 pb-5 pt-2 shadow-[0_18px_30px_rgba(7,36,51,0.12)]"
           >
             <ol className="m-0 list-none p-0">
               {sections.map((s, i) => (

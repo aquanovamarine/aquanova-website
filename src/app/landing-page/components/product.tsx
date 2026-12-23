@@ -8,7 +8,7 @@ export default function ProductShowcase() {
   return (
     <div
       id="product"
-      className="min-h-[50vh] w-full bg-cover bg-center bg-no-repeat py-2 sm:py-8 md:py-8 px-4"
+      className="scroll-mt-20 min-h-[50vh] w-full bg-cover bg-center bg-no-repeat py-2 sm:py-8 md:py-8 px-4"
       style={{
         backgroundImage: `url('/bg-product-n.png')`,
       }}

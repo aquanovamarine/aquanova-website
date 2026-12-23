@@ -10,15 +10,14 @@ import { focusRing } from "@/components/site/layout";
 export const sectionPad = "py-[72px] md:py-28";
 export const tintedSection = "bg-[#F3F8FA]";
 
-// Where a linked section stops: below the sticky bar on phones, level with the side menu on wide screens.
-export const featureAnchor = "scroll-mt-32 lg:scroll-mt-7";
+// Where a linked section stops: below the navbar and menu bar on phones, level with the side menu on wide screens.
+export const featureAnchor = "scroll-mt-[204px] lg:scroll-mt-[108px]";
 
 export const eyebrow = "text-base font-semibold text-[#0B5E84]";
 export const sectionTitle = `${display.className} text-[clamp(32px,4vw,52px)] font-bold leading-[1.06] tracking-[-0.02em] text-[#0B2F40]`;
 
 const buttonBase = `inline-flex min-h-[54px] items-center rounded-lg px-7 text-[17px] font-semibold transition-colors ${focusRing}`;
 export const primaryButton = `${buttonBase} bg-[#0B5E84] text-white hover:bg-[#0B4D6B]`;
-export const secondaryButton = `${buttonBase} border border-[#B9CCD6] bg-white text-[#0B2F40] hover:border-[#0B5E84]`;
 
 export const textLink = `rounded font-semibold text-[#0B5E84] underline hover:text-[#073E57] ${focusRing}`;
 export const lead = "max-w-[62ch] text-lg text-[#4A6372]";

@@ -12,6 +12,7 @@ import Footer from "./landing-page/components/footer";
 import Newfeat from "./landing-page/components/newfeat";
 
 import AboutPage from "./landing-page/components/newaboutus";
+import WhyAquanova from "./landing-page/components/whyAquanova";
 
 export default function Home() {
   useLayoutEffect(() => {
@@ -24,6 +25,7 @@ export default function Home() {
       <ProductShowcase />
       <Newfeat />
       <Feature2 />
+      <WhyAquanova />
       <AboutPage />
       <Contact />
 

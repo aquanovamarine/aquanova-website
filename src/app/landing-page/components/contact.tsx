@@ -1,132 +1,65 @@
-"use client"; // Ensure this runs on the client side
-
-import Head from "next/head";
-import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
+import { Mail } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { gmailUrl, whatsappUrl } from "@/app/aquapro/links";
+import { body, display } from "@/components/site/fonts";
+import { focusRing, pageScale } from "@/components/site/layout";
 import { CONTACT_DETAILS } from "@/utils/constants";
+
+const ways = [
+  {
+    href: whatsappUrl,
+    icon: <FaWhatsapp aria-hidden="true" className="size-[26px]" />,
+    iconColour: "bg-[#E4F6E9] text-[#1DA851]",
+    value: CONTACT_DETAILS.whatsappNumber,
+    label: "WhatsApp",
+    action: "Chat on WhatsApp",
+  },
+  {
+    href: gmailUrl,
+    icon: <Mail aria-hidden="true" className="size-[26px]" />,
+    iconColour: "bg-[#FDEBE4] text-[#C84319]",
+    value: CONTACT_DETAILS.email,
+    label: "Email",
+    action: "Email our team",
+  },
+];
+
 export default function Contact() {
-  const whatsappNumber = CONTACT_DETAILS.whatsappNumber;
-  const email = CONTACT_DETAILS.email;
-
   return (
-    <div
+    <section
       id="contactus"
-      className="relative flex flex-col items-center justify-center min-h-[60vh] bg-[url('/bg-product-n.png')] bg-cover bg-center bg-no-repeat"
+      aria-labelledby="contact-title"
+      className={`${body.className} ${pageScale} scroll-mt-8 border-t border-[#DCE5EA] bg-[#F1F6FA] px-6 py-14 text-center text-[#0B2F40] lg:pb-24 lg:pt-20`}
     >
-      {/* Background Overlay for Better Visibility */}
-      <div className="absolute inset-0 bg-white bg-opacity-50"></div>
-
-      <Head>
-        <title>Contact Form</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      </Head>
-
-      <div className="bg-white mt-4 md:ml-2 md:mr-2 bg-opacity-90 backdrop-blur-lg rounded-[40px] shadow-2xl p-8 max-w-7xl w-full">
-        <h2 className="text-center text-2xl md:text-3xl font-semibold font-montserrat text-[#0B4D6B] mb-12">
-          Get in Touch with Us.
-          <br />
-          {"We're Here to Assist You."}
-        </h2>
-
-        {/* <form className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label htmlFor="name" className="block text-teal-800">
-                Your Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                placeholder="Enter your name"
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:border-teal-500 outline-none bg-white"
-                required
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-teal-800">
-                Email Address
-              </label>
-              <input
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:border-teal-500 outline-none bg-white"
-                required
-              />
-            </div>
-            <div>
-              <label htmlFor="phone" className="block text-teal-800">
-                Phone Number (optional)
-              </label>
-              <input
-                type="text"
-                id="phone"
-                placeholder="Enter your phone number"
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:border-teal-500 outline-none bg-white"
-              />
-            </div>
-          </div>
-          <div>
-            <label htmlFor="message" className="block text-teal-800">
-              Message
-            </label>
-            <textarea
-              id="message"
-              rows={4}
-              placeholder="Type your message here..."
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:border-teal-500 outline-none bg-white"
-              required
-            ></textarea>
-          </div>
-          <div className="text-center">
-            <button
-              type="submit"
-              className="bg-[#31C4F5] text-white py-3 px-6 rounded-full hover:bg-teal-600 disabled:bg-gray-400"
+      <p className="text-[15px] font-semibold tracking-[0.06em] text-[#0B5E84]">GET IN TOUCH</p>
+      <h2
+        id="contact-title"
+        className={`${display.className} mt-3 text-[clamp(26px,2.9vw,42px)] font-bold leading-[1.14] tracking-[-0.025em]`}
+      >
+        Get in Touch with Us.
+        <br />
+        We’re Here to Assist You.
+      </h2>
+      <p className="mt-3.5 text-base text-[#3E5866] lg:text-lg">Speak with our team about your vessels and processes.</p>
+      <ul className="m-0 mx-auto mt-9 grid max-w-[800px] list-none gap-3.5 p-0 text-left md:grid-cols-2 md:gap-5">
+        {ways.map((w) => (
+          <li key={w.label}>
+            <a
+              href={w.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`group flex h-full gap-3 rounded-[14px] border border-[#D7E3EA] bg-white p-[18px] transition-colors hover:border-[#0B5E84] lg:gap-4 lg:p-6 ${focusRing}`}
             >
-              Leave a Message
-            </button>
-          </div>
-        </form> */}
-
-        {/* Contact via WhatsApp & Email */}
-        <div className="flex items-center justify-center min-h-40 w-full">
-          <div className="bg-white p-6 sm:p-8 w-full text-center mt-2">
-            <div className="flex flex-col md:flex-row items-center justify-center gap-12 sm:gap-16 lg:gap-24">
-              {/* WhatsApp Section - Left Side */}
-              <div className="flex items-center gap-4">
-                <a
-                  href={`whatsapp://send?phone=${whatsappNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-green-500 text-4xl hover:scale-110 transition flex items-center gap-4"
-                >
-                  <FaWhatsapp />
-                  <span className="text-lg font-medium text-gray-800 break-all">
-                    {whatsappNumber}
-                  </span>
-                </a>
-              </div>
-
-              {/* Divider (Optional) */}
-              <div className="hidden md:block w-px h-8 bg-gray-300"></div>
-
-              {/* Gmail Section - Right Side */}
-              <div className="flex items-center gap-4">
-                <a
-                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-red-500 text-4xl hover:scale-110 transition flex items-center gap-4"
-                >
-                  <FaEnvelope />
-                  <span className="text-lg font-medium text-gray-800 break-all">
-                    {email}
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              <span className={`grid size-[46px] flex-none place-items-center rounded-xl ${w.iconColour}`}>{w.icon}</span>
+              <span className="min-w-0">
+                <span className="block text-[16.5px] font-semibold leading-snug [overflow-wrap:anywhere] lg:text-lg">{w.value}</span>
+                <span className="block text-[15px] text-[#4A6372]">{w.label}</span>
+                <span className="mt-3 block font-semibold text-[#0B5E84] group-hover:underline">{w.action} →</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

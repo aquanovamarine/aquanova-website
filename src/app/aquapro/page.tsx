@@ -6,7 +6,7 @@ import { container, focusRing, pageScale } from "@/components/site/layout";
 import SiteHeader from "@/components/site/SiteHeader";
 import { CONTACT_DETAILS, ROUTES } from "@/utils/constants";
 import CiiExclusion from "./components/CiiExclusion";
-import DashboardDemo from "./components/DashboardDemo";
+import Hero from "./components/Hero";
 import HowItWorks from "./components/HowItWorks";
 import { FeatureIcon } from "./components/icons";
 import MotionProvider from "./components/MotionProvider";
@@ -16,7 +16,6 @@ import SectionIntro from "./components/SectionIntro";
 import {
   lead,
   primaryButton,
-  secondaryButton,
   sectionPad,
   textLink,
   tintedSection,
@@ -26,13 +25,11 @@ import {
   demoCta,
   features,
   featuresSection,
-  hero,
-  heroFacts,
   roles,
   rolesSection,
   seoDescription,
 } from "./content";
-import { absoluteUrl, demoMailto, emailMailto, featureUrl, whatsappUrl } from "./links";
+import { absoluteUrl, demoGmailUrl, featureUrl, gmailUrl, whatsappUrl } from "./links";
 
 export const metadata: Metadata = {
   title: "AquaPro – Technical Ship Management Software | Aquanova",
@@ -55,45 +52,7 @@ export default function AquaproPage() {
 
       <MotionProvider>
         <main className={`${body.className} ${pageScale} bg-white text-base leading-[1.55] text-[#0B2F40]`}>
-          {/* Hero */}
-          <section aria-labelledby="hero-title" className="bg-[linear-gradient(180deg,#E6F3F9_0%,#F5FAFC_60%,#FFFFFF_100%)]">
-            <div className={`${container} flex flex-col gap-7 pb-14 pt-16 md:gap-8 md:pb-16 md:pt-24`}>
-              <p className={`${display.className} text-xl font-bold leading-tight text-[#0B5E84] md:text-[28px]`}>{hero.label}</p>
-              <h1
-                id="hero-title"
-                className={`${display.className} max-w-[1600px] text-balance text-[clamp(40px,6vw,80px)] font-bold leading-[1.02] tracking-[-0.025em]`}
-              >
-                {hero.title.before}
-                <span className="text-[#0B5E84]">{hero.title.accent}</span>
-                {hero.title.after}
-              </h1>
-              <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-7 pt-1.5">
-                <p className="max-w-[600px] flex-[1_1_420px] text-lg text-[#4A6372] md:text-xl">{hero.text}</p>
-                <div className="flex flex-wrap gap-3">
-                  <a href={demoMailto} className={primaryButton}>
-                    Book a demo
-                  </a>
-                  <a href="#how" className={secondaryButton}>
-                    See how it works
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className={container}>
-              <DashboardDemo />
-              <dl className="m-0 mt-14 grid grid-cols-2 gap-x-7 gap-y-6 border-t border-[#D3E1E8] pb-14 pt-7 md:pb-16 lg:grid-cols-4">
-                {heroFacts.map((f) => (
-                  <div key={f.label} className="min-w-0">
-                    <dt className="text-[15px] text-[#4A6372]">{f.label}</dt>
-                    <dd className={`${display.className} m-0 mt-1 text-[17px] font-semibold leading-[1.25] sm:text-[clamp(18px,1.9vw,23px)]`}>
-                      {f.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </section>
+          <Hero />
 
           {/* How it works */}
           <section id="how" aria-labelledby="how-title" className={`scroll-mt-6 ${tintedSection}`}>
@@ -185,7 +144,7 @@ export default function AquaproPage() {
           </section>
 
           {/* Call to action ("contactus" is where the navbar and footer buttons land) */}
-          <section id="contactus" aria-labelledby="cta-title" className="scroll-mt-6 pb-[72px] md:pb-28">
+          <section id="contactus" aria-labelledby="cta-title" className="scroll-mt-28 pb-[72px] md:pb-28">
             <div className={container}>
               <div className="flex flex-wrap items-end gap-8 overflow-hidden rounded-3xl border border-[#D3E7F0] bg-[linear-gradient(135deg,#E6F3F9_0%,#F3F9FB_100%)] px-6 pt-10 sm:px-16 sm:pt-[72px]">
                 <div className="flex min-w-0 flex-[999_1_440px] flex-col gap-4 pb-10 sm:pb-[72px]">
@@ -197,12 +156,12 @@ export default function AquaproPage() {
                   </h2>
                   <p className="text-lg text-[#3E5866] md:text-xl">{demoCta.text}</p>
                   <div className="flex flex-wrap items-center gap-x-[22px] gap-y-3.5 pt-3">
-                    <a href={demoMailto} className={primaryButton}>
+                    <a href={demoGmailUrl} target="_blank" rel="noopener noreferrer" className={primaryButton}>
                       Book a demo
                     </a>
                     <p className="text-base text-[#3E5866]">
                       or{" "}
-                      <a href={emailMailto} className={textLink}>
+                      <a href={gmailUrl} target="_blank" rel="noopener noreferrer" className={textLink}>
                         {CONTACT_DETAILS.email}
                       </a>{" "}
                       ·{" "}

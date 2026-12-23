@@ -54,11 +54,11 @@ export default function Footer() {
             <div className="flex flex-col items-center md:items-start text-center md:text-left w-full">
               {/* Increased Logo Size */}
               <Image
-                src="/logo.svg"
+                src="/aquanova-logo-light.webp"
                 alt="Aquanova logo"
-                width={150} // Increased size
-                height={75} // Adjust height proportionally
-                className="mb-2"
+                width={360}
+                height={61}
+                className="mb-2 h-auto w-[170px] md:-ml-1"
               />
               <p>© 2026 Aquanova</p>
 

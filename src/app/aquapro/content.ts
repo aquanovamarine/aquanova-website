@@ -4,7 +4,7 @@
 // The title is split so the middle part can be set in the accent colour.
 export const hero = {
   label: "AquaPro: Integrated Ship Management",
-  title: { before: "Every technical process. ", accent: "One platform.", after: " On board and ashore." },
+  title: { before: "Every technical process.", accent: "One platform." },
   text: "Voyage performance, planned maintenance, procurement and QHSE on one integrated platform, designed for use at sea on desktop, tablet or phone.",
 };
 
