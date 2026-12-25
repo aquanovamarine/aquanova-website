@@ -14,5 +14,6 @@ export const ROUTES = {
   homeAbout: "/#aboutUs",
   aquapro: "/aquapro/",
   aquaproFeatures: "/aquapro/features/",
+  aquashift: "/aquashift/",
   aquacrew: "/aquacrew/",
 } as const;

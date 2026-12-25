@@ -18,6 +18,7 @@ export const products: Product[] = [
     title: "AQUASHIFT",
     description:
       "A Platform to manage work and rest hours of the onboard staff in compliance with MLC & STCW regulations",
+    href: ROUTES.aquashift,
   },
   {
     title: "AQUACREW",

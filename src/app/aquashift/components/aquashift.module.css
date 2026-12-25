@@ -1,0 +1,74 @@
+/* AquaShift page styles. A CSS module, so these names cannot clash with the rest of the site.
+   The hero entrance (rise, word) comes from aquapro.module.css. */
+
+/* ---------- Focus: dark blue on light sections, pale blue on navy ones ---------- */
+.page { --focus: #0b5e84; }
+.dark { --focus: #7fdcfb; }
+.page.page :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- Ocean backgrounds ---------- */
+.ocean {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 88% 12%, rgba(28, 138, 136, 0.5), transparent 70%),
+    linear-gradient(155deg, #071b2b 0%, #0a3040 58%, #0c4f5c 100%);
+}
+/* Depth contours, like the lines on a sea chart */
+.ocean::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(ellipse 90% 70% at 92% 108%, transparent 0 34px, rgba(127, 220, 251, 0.08) 35px 36px, transparent 37px 60px);
+}
+
+/* ---------- Screenshots: stacked, the current one fades in ---------- */
+.screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.015);
+  transition: opacity 0.6s ease, transform 0.8s ease, visibility 0s 0.6s;
+}
+.screen[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* The bar under the current screenshot's name. When it is full, HeroCarousel shows the next one. */
+.progress {
+  transform-origin: 0 50%;
+  animation: fill 5.5s linear both;
+}
+.progress[data-running="false"] { animation-play-state: paused; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* ---------- Capability cards ---------- */
+.card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #26b294;
+  box-shadow: 0 16px 34px -18px rgba(7, 40, 56, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.page) { scroll-behavior: smooth; }
+}
+
+/* Sections stay visible when scripts are off, as nothing would reveal them. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.7, 0.2, 1); }
+  .reveal[data-seen="false"] { opacity: 0; transform: translateY(24px); }
+}
+
+/* The progress bar stays: it only runs here if the visitor presses Play. */
+@media (prefers-reduced-motion: reduce) {
+  .page *:not(.progress) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .card:hover { transform: none; }
+}

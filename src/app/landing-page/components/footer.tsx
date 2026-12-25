@@ -10,7 +10,12 @@ const benefits = [
   "Standardise fleet processes",
 ];
 
-export default function Footer() {
+type Props = {
+  /** Text of the second button; it leads to the page's contact section. */
+  salesLabel?: string;
+};
+
+export default function Footer({ salesLabel = "Book a Demo" }: Props) {
   return (
     <div className="bg-white font-montserrat mx-4 lg:mx-12">
       {/* Wrapped Section with Common Blue Background */}
@@ -39,7 +44,7 @@ export default function Footer() {
             </Link>
             <Link href="#contactus" passHref>
               <Button className="border border-white text-white bg-[#0C495D] py-2 px-6 rounded-40px">
-                Book a Demo
+                {salesLabel}
               </Button>
             </Link>
           </div>
