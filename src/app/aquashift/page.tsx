@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   },
 };
 
+// The navbar's "Talk to Sales" orange, in place of the standard blue.
+const salesButton = `${primaryButton} !bg-[#C84319] hover:!bg-[#A93714]`;
+
 const salesGmailUrl = `${gmailUrl}&su=${encodeURIComponent("AquaShift sales enquiry")}`;
 
 const icons: Record<(typeof capabilities)[number]["id"], LucideIcon> = {
@@ -100,20 +103,6 @@ export default function AquashiftPage() {
                 {regulations.title}
               </h2>
               <p className="max-w-[62ch] text-lg text-[#DCEBF3]">{regulations.text}</p>
-              <ul className="m-0 flex list-none flex-wrap gap-x-7 p-0">
-                {regulations.sources.map(({ label, href }) => (
-                  <li key={href}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center rounded font-semibold text-[#7FDCFB] underline underline-offset-4 hover:text-white"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
             <dl className="m-0 grid gap-6 sm:grid-cols-2 sm:gap-10">
               {regulations.limits.map(({ value, label }) => (
@@ -140,7 +129,7 @@ export default function AquashiftPage() {
                 <p className="text-lg text-[#3E5866] md:text-xl">{salesCta.text}</p>
               </div>
               <div className="flex min-w-0 flex-col items-start gap-4">
-                <a href={salesGmailUrl} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+                <a href={salesGmailUrl} target="_blank" rel="noopener noreferrer" className={salesButton}>
                   Talk to Sales
                 </a>
                 <p className="text-[#3E5866]">

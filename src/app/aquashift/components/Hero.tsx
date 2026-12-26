@@ -11,8 +11,6 @@ const words = [
   ...hero.title.accent.split(" ").map((text) => ({ text, accent: true })),
 ];
 
-const button = "inline-flex min-h-[54px] items-center rounded-full px-7 text-base font-semibold transition-colors md:text-[17px]";
-
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className={`${styles.ocean} ${styles.dark} text-white`}>
@@ -42,12 +40,12 @@ export default function Hero() {
           <p className={`${motion.rise} mt-5 max-w-[33em] leading-normal text-[#DCEBF3] md:text-lg`} style={startAt(0.6)}>
             {hero.text}
           </p>
-          <div className={`${motion.rise} mt-7 flex flex-wrap gap-3`} style={startAt(0.7)}>
-            <a href="#explore" className={`${button} bg-white text-[#0B2F40] hover:bg-[#E3F1F8]`}>
+          <div className={`${motion.rise} mt-7`} style={startAt(0.7)}>
+            <a
+              href="#explore"
+              className="inline-flex min-h-[54px] items-center rounded-full bg-white px-7 text-base font-semibold text-[#0B2F40] transition-colors hover:bg-[#E3F1F8] md:text-[17px]"
+            >
               Explore AquaShift
-            </a>
-            <a href="#contactus" className={`${button} border border-white/45 text-white hover:bg-white/15`}>
-              Talk to Sales
             </a>
           </div>
           <ul

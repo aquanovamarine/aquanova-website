@@ -95,16 +95,6 @@ export const regulations = {
     { value: "10 h", label: "Minimum rest in any 24-hour period" },
     { value: "77 h", label: "Minimum rest in any 7-day period" },
   ],
-  sources: [
-    {
-      label: "ILO MLC guidance",
-      href: "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB%3A91%3A0%3A%3ANO%3A%3AP91_SECTION%3AMLC_A2",
-    },
-    {
-      label: "IMO guidance",
-      href: "https://www.imo.org/en/ourwork/humanelement/pages/seafarers-hours-of-work-and-rest.aspx",
-    },
-  ],
 };
 
 export const salesCta = {
