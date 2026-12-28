@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   },
 };
 
-// The navbar's "Talk to Sales" orange, in place of the standard blue.
-const salesButton = `${primaryButton} !bg-[#C84319] hover:!bg-[#A93714]`;
+// The navbar's "Talk to Sales" blue (salesColours), in place of the standard button blue.
+const salesButton = `${primaryButton} !bg-[#1B5E82] hover:!bg-[#144A68]`;
 
 const salesGmailUrl = `${gmailUrl}&su=${encodeURIComponent("AquaShift sales enquiry")}`;
 

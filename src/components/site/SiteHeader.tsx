@@ -6,7 +6,7 @@ import { useState, type FocusEvent, type KeyboardEvent } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { ROUTES } from "@/utils/constants";
 import { body } from "./fonts";
-import { container, focusRing, pageScale } from "./layout";
+import { container, focusRing, pageScale, salesColours } from "./layout";
 import { ProductDropdown, ProductList } from "./ProductMenu";
 
 // The navbar for every page: a pale blue rounded bar that floats over the top of the page and stays there on scroll.
@@ -83,7 +83,7 @@ export default function SiteHeader() {
         <a
           href={contact}
           onClick={closeAll}
-          className={`ml-auto inline-flex min-h-11 flex-none items-center rounded-full bg-[#C84319] px-4 text-[15px] font-semibold text-white transition-colors hover:bg-[#A93714] lg:px-6 lg:text-base ${focusRing}`}
+          className={`ml-auto inline-flex min-h-11 flex-none items-center rounded-full px-4 text-[15px] font-semibold transition-colors ${salesColours} lg:px-6 lg:text-base ${focusRing}`}
         >
           Talk to Sales
         </a>

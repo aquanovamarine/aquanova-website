@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
+import { salesColours } from "@/components/site/layout";
 import { CONTACT_DETAILS } from "@/utils/constants";
 
 const benefits = [
@@ -11,11 +12,11 @@ const benefits = [
 ];
 
 type Props = {
-  /** Text of the second button; it leads to the page's contact section. */
+  /** Text of the second button, which then takes the "Talk to Sales" blue; it leads to the page's contact section. */
   salesLabel?: string;
 };
 
-export default function Footer({ salesLabel = "Book a Demo" }: Props) {
+export default function Footer({ salesLabel }: Props) {
   return (
     <div className="bg-white font-montserrat mx-4 lg:mx-12">
       {/* Wrapped Section with Common Blue Background */}
@@ -43,8 +44,8 @@ export default function Footer({ salesLabel = "Book a Demo" }: Props) {
               </Button>
             </Link>
             <Link href="#contactus" passHref>
-              <Button className="border border-white text-white bg-[#0C495D] py-2 px-6 rounded-40px">
-                {salesLabel}
+              <Button className={`border border-white py-2 px-6 rounded-40px ${salesLabel ? salesColours : "text-white bg-[#0C495D]"}`}>
+                {salesLabel ?? "Book a Demo"}
               </Button>
             </Link>
           </div>
