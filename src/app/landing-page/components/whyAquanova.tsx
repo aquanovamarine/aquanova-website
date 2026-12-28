@@ -1,6 +1,6 @@
 import { ClipboardCheck, Copy, Layers, WifiOff } from "lucide-react";
 import { body, display } from "@/components/site/fonts";
-import { focusRing, pageScale } from "@/components/site/layout";
+import { focusRing, pageScale, salesColours } from "@/components/site/layout";
 import SignalChart, { SignalUnderline } from "./signalChart";
 
 // Why a client should choose us: rounded blocks with the tagline and its drawing, then four problems and what AquaPro does about them.
@@ -60,7 +60,7 @@ export default function WhyAquanova() {
             </h3>
             <a
               href="#contactus"
-              className={`inline-flex min-h-14 items-center rounded-full bg-[#C84319] px-7 text-[17px] font-semibold text-white transition-colors hover:bg-[#A93714] ${focusRing}`}
+              className={`inline-flex min-h-14 items-center rounded-full px-7 text-[17px] font-semibold transition-colors ${salesColours} ${focusRing}`}
             >
               Talk to Sales
             </a>
